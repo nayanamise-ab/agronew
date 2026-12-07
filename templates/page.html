@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMARTFARM CONNECT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #216b3a;
+    --dark-green: #164c2b;
+    --light-green: #eaf4e9;
+    --cream: #f8f8ef;
+    --text: #26352a;
+    --muted: #718074;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0;
+}
+
+.card {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+h1, h2 {
+    color: var(--dark-green);
+}
+
+h1 {
+    font-size: 38px;
+}
+
+h2 {
+    text-align: center;
+    margin: 25px 0;
+}
+
+h3 {
+    color: var(--green);
+    margin-bottom: 10px;
+}
+
+p {
+    margin: 10px 0;
+}
+
+a {
+    color: var(--green);
+}
+
+button, .button {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 22px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover, .button:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #d5dfd4;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+label {
+    font-weight: 600;
+}
+
+.center {
+    text-align: center;
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.nav a {
+    background: white;
+    padding: 10px 17px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.nav a:hover {
+    background: var(--light-green);
+}
+
+.message, .insight {
+    background: var(--light-green);
+    padding: 14px;
+    border-radius: 9px;
+    margin: 15px 0;
+}
+
+.warning {
+    background: #fff3d9;
+    border-left: 4px solid #d99a20;
+    padding: 14px;
+    margin: 15px 0;
+}
+
+.item {
+    background: white;
+    border: 1px solid #e1e9df;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: 0 4px 15px #00000008;
+    overflow-wrap: anywhere;
+}
+
+.price {
+    color: var(--green);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.secondary {
+    background: #53665a;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.actions form {
+    flex: 1;
+    min-width: 120px;
+}
+
+.actions button {
+    width: 100%;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background: white;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #d8e5d8;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+th {
+    background: var(--light-green);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Homepage design */
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 5%;
+    background: white;
+    border-radius: 14px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--dark-green);
+}
+
+.hero {
+    margin-top: 25px;
+    padding: 75px 45px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #164c2b, #38834d);
+    color: white;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #e5f3e6;
+    font-size: 17px;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.hero .button {
+    background: #f4d77b;
+    color: #23452b;
+}
+
+.hero-art {
+    text-align: center;
+}
+
+.hero-art img {
+    width: 100%;
+    max-width: 450px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px #00000030;
+}
+
+.section-title {
+    text-align: center;
+    margin: 55px 0 25px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.feature-card {
+    background: white;
+    padding: 18px;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #e5ece3;
+    box-shadow: 0 6px 20px #00000012;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #00000020;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+
+.feature-icon {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin: 50px 0 25px;
+    box-shadow: 0 6px 20px #00000010;
+}
+.about-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px #00000018;
+}
+
+.about-content h2 {
+    text-align: left;
+    margin: 0 0 15px;
+}
+
+.about-content p {
+    color: #59685c;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 700px) {
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.site-footer {
+    background: #164c2b;
+    color: white;
+    padding: 40px 30px 20px;
+    margin-top: 45px;
+    border-radius: 18px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+}
+
+.footer-brand h2 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.footer-content h3 {
+    color: #f4d77b;
+    margin-bottom: 15px;
+}
+
+.footer-content p {
+    color: #e5f3e6;
+}
+
+.footer-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+.footer-links a:hover {
+    color: #f4d77b;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff40;
+    padding-top: 18px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer-bottom p {
+    color: #e5f3e6;
+}
+
+@media (max-width: 700px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.site-footer p {
+    color: #e5f3e6;
+}
+
+@media (max-width: 800px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 25px;
+    }
+
+    .hero-art {
+        font-size: 75px;
+    }
+}
+
+@media (max-width: 500px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+}
+/* Your dashboard CSS */
+.dashboard-header {
+    background: linear-gradient(120deg, #164c2b, #38834d);
+}/* Dashboard design */
+
+.dashboard-header {
+    background: linear-gradient(120deg, #164c2b, #38834d);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.dashboard-header h2 {
+    color: white;
+    text-align: left;
+    margin: 0 0 10px;
+    font-size: 30px;
+}
+
+.dashboard-header p {
+    color: #e5f3e6;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin: 25px 0;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 17px;
+    border: 1px solid #e1e9df;
+    box-shadow: 0 6px 20px #00000010;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #00000018;
+}
+
+.dashboard-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.dashboard-card p {
+    color: #718074;
+    margin-bottom: 18px;
+}
+
+.dashboard-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.dashboard-price {
+    background: #eaf4e9;
+    padding: 22px;
+    border-radius: 15px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        padding: 25px;
+    }
+
+    .dashboard-header h2 {
+        font-size: 24px;
+    }
+}
+    </style>
+</head>
+
+<body>
+<div class="card">
+
+
+
+    {% if current_user.is_authenticated %}
+        <div class="nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('crop_listings') }}">Crop Listings</a>
+            <a href="{{ url_for('price_intelligence') }}">Price Intelligence</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+
+
+{% if page == "home" %}
+
+<header class="site-header">
+    <div class="brand">🌾 SMARTFARM CONNECT</div>
+    <div>
+        <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+        <a class="button" href="{{ url_for('register') }}">Join Now</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Growing Together, Connecting Markets.</h1>
+        <p>
+            Empowering farmers and buyers through a smarter agricultural
+            marketplace. Discover crops, explore market prices and connect
+            directly with one another.
+        </p>
+        <a class="button" href="{{ url_for('register') }}">Get Started</a>
+        <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+    </div>
+<div class="hero-art">
+    <img
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+        alt="Beautiful green agricultural farmland">
+</div>
+</section>
+
+<div class="section-title">
+    <h2>What SmartFarm Connect Offers</h2>
+    <p>Everything you need for a smarter farming marketplace.</p>
+</div>
+
+<section class="features">
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500"
+             alt="Green farmland">
+        <h3>For Farmers</h3>
+        <p>List your crops and connect with potential buyers.</p>
+    </div>
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500"
+             alt="Fresh vegetables">
+        <h3>For Buyers</h3>
+        <p>Browse available crops and request bookings easily.</p>
+    </div>
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500"
+             alt="Agricultural crops">
+        <h3>Market Price Intelligence</h3>
+        <p>Explore government market price information.</p>
+    </div>
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=500"
+             alt="Agricultural field">
+        <h3>Direct Connection</h3>
+        <p>Bring farmers and buyers closer through one platform.</p>
+    </div>
+
+</section>
+
+<section class="about-section">
+
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=900"
+             alt="Beautiful agricultural landscape">
+    </div>
+
+    <div class="about-content">
+        <h2>About SmartFarm Connect</h2>
+
+        <p>
+            SmartFarm Connect is a digital agricultural marketplace
+            designed to connect farmers and buyers on one platform.
+        </p>
+
+        <p>
+            Farmers can list their crops, buyers can explore available
+            produce, and users can access government market price
+            information.
+        </p>
+
+        <a class="button" href="{{ url_for('register') }}">
+            Join Our Platform
+        </a>
+    </div>
+
+</section>
+
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>🌾 SMARTFARM CONNECT</h2>
+            <p>Connecting Farmers. Empowering Agriculture. Growing Together.</p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+
+        <div class="footer-info">
+            <h3>Our Platform</h3>
+            <p>Farmer Crop Listings</p>
+            <p>Buyer Bookings</p>
+            <p>Market Price Intelligence</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 SmartFarm Connect. All Rights Reserved.</p>
+        <p>Made with 🌱 for a better agricultural future.</p>
+    </div>
+
+</footer>
+{% elif page == "register" %}
+
+
+        <h2>Create Account</h2>
+
+        <form method="POST">
+            <label>Full name</label>
+            <input name="name" maxlength="100" required>
+
+            <label>Email</label>
+            <input name="email" type="email" maxlength="120" required>
+
+            <label>Password (at least 8 characters)</label>
+            <input name="password" type="password" minlength="8" required>
+
+            <label>Account type</label>
+            <select name="role" required>
+                <option value="farmer">Farmer</option>
+                <option value="buyer">Buyer</option>
+            </select>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('login') }}">
+                Already registered? Login
+            </a>
+        </p>
+
+
+{% elif page == "login" %}
+
+<h2>Login</h2>
+
+<form method="POST">
+
+    <label>Email</label>
+    <input name="email" type="email" required>
+
+    <label>Password</label>
+    <input name="password" type="password" required>
+
+    <label>Login As</label>
+    <select name="role" required>
+        <option value="">Select Account Type</option>
+        <option value="farmer">Farmer</option>
+        <option value="buyer">Buyer</option>
+    </select>
+
+    <button type="submit">Login</button>
+
+</form>
+
+<p>
+    <a href="{{ url_for('register') }}">Create an account</a>
+</p>
+
+
+{% elif page == "dashboard" %}
+
+<div class="dashboard-header">
+    <h2>Welcome, {{ current_user.name }}! 🌾</h2>
+    <p>
+        You are logged in as
+        <strong>{{ current_user.role|title }}</strong>.
+    </p>
+    <p>Welcome to your SmartFarm Connect dashboard.</p>
+</div>
+
+{% if current_user.role == "farmer" %}
+
+<h2>Farmer Dashboard</h2>
+<p class="center">Manage your crops and connect with buyers.</p>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🌱</div>
+        <h3>Add a Crop</h3>
+        <p>Publish your agricultural produce for buyers.</p>
+        <a class="button" href="{{ url_for('add_crop') }}">Add Crop</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🥬</div>
+        <h3>View Crop Listings</h3>
+        <p>Explore the available crop listings.</p>
+        <a class="button" href="{{ url_for('crop_listings') }}">View Listings</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📦</div>
+        <h3>Booking Requests</h3>
+        <p>View and manage requests from buyers.</p>
+        <a class="button" href="{{ url_for('farmer_bookings') }}">Manage Requests</a>
+    </div>
+
+</div>
+
+{% else %}
+
+<h2>Buyer Dashboard</h2>
+<p class="center">Discover fresh produce directly from farmers.</p>
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🛒</div>
+        <h3>Browse Crops</h3>
+        <p>Explore agricultural products available from farmers.</p>
+        <a class="button" href="{{ url_for('crop_listings') }}">Browse Crops</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📋</div>
+        <h3>My Bookings</h3>
+        <p>Track your crop booking requests and their status.</p>
+        <a class="button" href="{{ url_for('my_bookings') }}">View My Bookings</a>
+    </div>
+
+</div>
+
+{% endif %}
+
+<div class="dashboard-price">
+    <h3>📊 Government Market Price Intelligence</h3>
+    <p>Explore government-reported agricultural market prices.</p>
+    <a class="button" href="{{ url_for('price_intelligence') }}">
+        Explore Market Prices
+    </a>
+</div>
+
+
+{% elif page == "add_crop" %}
+
+<div class="dashboard-header">
+    <h2>🌱 Add Your Crop</h2>
+    <p>Share your fresh agricultural produce with buyers.</p>
+</div>
+
+<div class="dashboard-card" style="max-width: 700px; margin: 25px auto;">
+
+    <h3>Crop Information</h3>
+    <p>Enter the details of your agricultural produce.</p>
+
+    <form method="POST">
+
+        <label>Crop Name</label>
+        <input type="text" name="crop_name"
+               placeholder="Example: Tomato" required>
+
+        <label>Quantity (in kg)</label>
+        <input type="number" name="quantity"
+               placeholder="Enter quantity" min="1" step="0.01" required>
+
+        <label>Price per kg (₹)</label>
+        <input type="number" name="price"
+               placeholder="Enter price" min="0.01" step="0.01" required>
+
+        <label>Location</label>
+        <input type="text" name="location"
+               placeholder="Enter your village or city" required>
+
+        <button type="submit">🌾 Publish Crop</button>
+
+    </form>
+
+</div>
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+</div>
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+
+{% elif page == "crops" %}
+
+<h2>🌾 Explore Crop Listings</h2>
+<p class="center">Discover fresh agricultural produce directly from farmers.</p>
+
+<div class="dashboard-grid">
+
+    {% for crop in listings %}
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🥬</div>
+        <h3>{{ crop.crop_name }}</h3>
+        <p>👨‍🌾 Farmer: {{ crop.farmer.name }}</p>
+        <p>📦 Quantity: {{ crop.quantity_kg }} kg</p>
+        <p class="price">₹{{ "%.2f"|format(crop.price_per_kg) }} / kg</p>
+        <p>📍 Location: {{ crop.location }}</p>
+
+        {% if current_user.role == "buyer"
+              and crop.farmer_id != current_user.id %}
+            <a class="button"
+               href="{{ url_for('book_crop', crop_id=crop.id) }}">
+                Request Booking
+            </a>
+        {% endif %}
+    </div>
+
+    {% else %}
+        <p class="center">No crops have been listed yet.</p>
+
+    {% endfor %}
+
+</div>
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+{% elif page == "price_intelligence" %}
+
+<div class="dashboard-header">
+    <h2>📊 Market Price Intelligence</h2>
+    <p>Explore agricultural market prices across districts and commodities.</p>
+</div>
+
+{% if data_error %}
+
+    <div class="warning">{{ data_error }}</div>
+
+{% else %}
+
+<div class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📅</div>
+        <h3>Latest Data</h3>
+        <p>{{ latest_date }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📊</div>
+        <h3>Total Records</h3>
+        <p>{{ records|length }}</p>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📍</div>
+        <h3>Districts</h3>
+        <p>{{ districts|length }}</p>
+    </div>
+
+</div>
+
+<div class="dashboard-card">
+
+    <h3>🔍 Filter Market Prices</h3>
+
+    <form method="GET" action="{{ url_for('price_intelligence') }}">
+
+        <label>Select District</label>
+        <select name="district">
+            <option value="">All Districts</option>
+
+            {% for district in districts %}
+                <option value="{{ district }}"
+                    {% if selected_district == district %}selected{% endif %}>
+                    {{ district }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Select Crop / Commodity</label>
+        <select name="crop">
+            <option value="">All Commodities</option>
+
+            {% for commodity in commodities %}
+                <option value="{{ commodity }}"
+                    {% if selected_crop == commodity %}selected{% endif %}>
+                    {{ commodity }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+
+        <a class="button secondary"
+           href="{{ url_for('price_intelligence') }}">
+            Clear Filters
+        </a>
+
+    </form>
+
+</div>
+
+<h3 style="margin-top:30px;">🌱 Market Price Details</h3>
+
+<div class="table-wrap">
+
+    <table>
+        <thead>
+            <tr>
+                <th>District</th>
+                <th>Market</th>
+                <th>Commodity</th>
+                <th>Variety</th>
+                <th>Grade</th>
+                <th>Date</th>
+                <th>Min Price</th>
+                <th>Max Price</th>
+                <th>Modal Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record.District }}</td>
+                <td>{{ record.Market }}</td>
+                <td>{{ record.Commodity }}</td>
+                <td>{{ record.Variety }}</td>
+                <td>{{ record.Grade }}</td>
+                <td>{{ record.Arrival_Date }}</td>
+                <td>₹{{ record.Min_Price }}</td>
+                <td>₹{{ record.Max_Price }}</td>
+                <td>₹{{ record.Modal_Price }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9">No matching market records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<div class="warning">
+    Note: Market prices are based on the available downloaded dataset,
+    not live market updates.
+</div>
+
+{% endif %}
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+{% elif page == "book_crop" %}
+
+<div class="dashboard-header">
+    <h2>🌾 Book Your Crop</h2>
+    <p>Submit a booking request directly to the farmer.</p>
+</div>
+
+<div class="dashboard-card">
+
+    <h3>{{ crop.crop_name }}</h3>
+
+    <p>📍 Location: {{ crop.location }}</p>
+
+    <p>📦 Total Quantity: {{ crop.quantity_kg }} kg</p>
+
+    <p>💰 Price per kg: ₹{{ "%.2f"|format(crop.price_per_kg) }}</p>
+
+    <p>Available Quantity: {{ available }} kg</p>
+
+    {% if available > 0 %}
+
+    <form method="POST"
+          action="{{ url_for('book_crop', crop_id=crop.id) }}">
+
+        <label>Enter Quantity (kg)</label>
+
+        <input
+            type="number"
+            name="quantity"
+            min="0.1"
+            max="{{ available }}"
+            step="0.1"
+            required
+            placeholder="Enter quantity"
+        >
+
+        <button type="submit" class="button">
+            Request Booking
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <p>Sorry, this crop is currently unavailable.</p>
+
+    {% endif %}
+
+</div>
+
+<p class="center">
+    <a class="button secondary"
+       href="{{ url_for('crop_listings') }}">
+       Back to Crop Listings
+    </a>
+</p>
+
+{% elif page == "my_bookings" %}
+
+<div class="dashboard-header">
+    <h2>📋 My Bookings</h2>
+    <p>Track your crop booking requests and their status.</p>
+</div>
+
+{% if bookings %}
+
+<div class="dashboard-grid">
+
+    {% for booking in bookings %}
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-icon">🌾</div>
+
+        <h3>{{ booking.crop.crop_name }}</h3>
+
+        <p>📦 Quantity Booked: {{ booking.quantity_kg }} kg</p>
+
+        <p>💰 Price per kg:
+            ₹{{ "%.2f"|format(booking.crop.price_per_kg) }}
+        </p>
+
+        <p>📍 Location: {{ booking.crop.location }}</p>
+
+        <p>📅 Booking Date:
+            {{ booking.created_at.strftime("%d-%m-%Y") }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span class="badge">{{ booking.status }}</span>
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="dashboard-card center">
+    <div class="dashboard-icon">📭</div>
+    <h3>No Bookings Yet</h3>
+    <p>You haven't booked any crops yet.</p>
+    <a class="button" href="{{ url_for('crop_listings') }}">
+        Browse Crops
+    </a>
+</div>
+
+{% endif %}
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+    {% elif page == "farmer_bookings" %}
+
+        <h2>Booking Requests for Your Crops</h2>
+
+        {% for booking in bookings %}
+
+            <div class="item">
+                <h3>{{ booking.crop.crop_name }}</h3>
+
+                <p>Buyer: {{ booking.buyer.name }}</p>
+                <p>Requested quantity: {{ booking.quantity_kg }} kg</p>
+
+                <p>
+                    Estimated total:
+                    ₹{{ "%.2f"|format(
+                        booking.quantity_kg * booking.crop.price_per_kg
+                    ) }}
+                </p>
+
+                <p>Location: {{ booking.crop.location }}</p>
+                <p>Status: <strong>{{ booking.status }}</strong></p>
+
+                {% if booking.status == "Pending" %}
+
+                    <div class="actions">
+
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'update_booking',
+                                  booking_id=booking.id
+                              ) }}">
+
+                            <input type="hidden"
+                                   name="decision"
+                                   value="Accepted">
+
+                            <button type="submit">Accept</button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for(
+                                  'update_booking',
+                                  booking_id=booking.id
+                              ) }}">
+
+                            <input type="hidden"
+                                   name="decision"
+                                   value="Rejected">
+
+                            <button class="secondary" type="submit">
+                                Reject
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endif %}
+            </div>
+
+        {% else %}
+
+            <p>You have no booking requests yet.</p>
+
+        {% endfor %}
+
+        <p>
+            <a href="{{ url_for('dashboard') }}">Back to dashboard</a>
+        </p>
+
+    {% endif %}
+
+</div>
+</body>
+</html>
