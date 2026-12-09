@@ -230,20 +230,74 @@ def crop_listings():
 @login_required
 def price_intelligence():
 
-    csv_path = (
-        Path(__file__).resolve().parent
-        / "government_market_prices.csv"
-    )
+    # Complete Karnataka district list
+    districts = [
+        "Bagalkote",
+        "Ballari",
+        "Belagavi",
+        "Bengaluru Rural",
+        "Bengaluru South",
+        "Bengaluru Urban",
+        "Bidar",
+        "Chamarajanagar",
+        "Chikkaballapura",
+        "Chikkamagaluru",
+        "Chitradurga",
+        "Dakshina Kannada",
+        "Davanagere",
+        "Dharwad",
+        "Gadag",
+        "Hassan",
+        "Haveri",
+        "Kalaburagi",
+        "Kodagu",
+        "Kolar",
+        "Koppal",
+        "Mandya",
+        "Mysuru",
+        "Raichur",
+        "Shivamogga",
+        "Tumakuru",
+        "Udupi",
+        "Uttara Kannada",
+        "Vijayanagara",
+        "Vijayapura",
+        "Yadgir"
+    ]
+
+    # Older names used in some government datasets
+    district_aliases = {
+        "bagalkot": "Bagalkote",
+        "belgaum": "Belagavi",
+        "bellary": "Ballari",
+        "bangalore rural": "Bengaluru Rural",
+        "bangalore urban": "Bengaluru Urban",
+        "ramanagara": "Bengaluru South",
+        "chikballapur": "Chikkaballapura",
+        "chikmagalur": "Chikkamagaluru",
+        "dakshin kannada": "Dakshina Kannada",
+        "gulbarga": "Kalaburagi",
+        "mysore": "Mysuru",
+        "shimoga": "Shivamogga",
+        "tumkur": "Tumakuru",
+        "uttar kannada": "Uttara Kannada",
+        "bijapur": "Vijayapura"
+    }
 
     empty_data = {
         "records": [],
-        "districts": [],
+        "districts": districts,
         "commodities": [],
         "selected_district": "",
         "selected_crop": "",
         "latest_date": None,
         "data_error": None
     }
+
+    csv_path = (
+        Path(__file__).resolve().parent
+        / "government_market_prices.csv"
+    )
 
     if not csv_path.exists():
         empty_data["data_error"] = (
@@ -291,13 +345,13 @@ def price_intelligence():
                 **empty_data
             )
 
-        # Filter government records to Karnataka only.
+        # Keep Karnataka records only
         df = df[
             df["State"].astype(str).str.strip().str.casefold()
             == "karnataka"
         ].copy()
 
-        # Convert the source price columns to numeric values.
+        # Convert prices into numeric values
         df["Min_Price"] = pd.to_numeric(
             df["Min_x0020_Price"], errors="coerce"
         )
@@ -321,10 +375,28 @@ def price_intelligence():
             ]
         )
 
-        df["District"] = df["District"].astype(str).str.strip()
-        df["Commodity"] = df["Commodity"].astype(str).str.strip()
+        # Standardize old and new district names
+        def standardize_district(name):
+            name = str(name).strip()
+            old_name = name.casefold()
 
-        # Parse dates using day/month/year format.
+            if old_name in district_aliases:
+                return district_aliases[old_name]
+
+            return name
+
+        df["District"] = df["District"].apply(
+            standardize_district
+        )
+
+        df["Commodity"] = (
+            df["Commodity"].astype(str).str.strip()
+        )
+
+        # Keep only the 31 recognized Karnataka districts
+        df = df[df["District"].isin(districts)].copy()
+
+        # Parse arrival dates
         df["_date"] = pd.to_datetime(
             df["Arrival_Date"],
             dayfirst=True,
@@ -337,11 +409,6 @@ def price_intelligence():
             valid_dates.max().strftime("%d/%m/%Y")
             if not valid_dates.empty
             else None
-        )
-
-        # Populate filters from the available Karnataka records.
-        districts = sorted(
-            df["District"].unique().tolist()
         )
 
         commodities = sorted(
@@ -358,6 +425,7 @@ def price_intelligence():
 
         filtered = df.copy()
 
+        # District filter
         if selected_district in districts:
             filtered = filtered[
                 filtered["District"] == selected_district
@@ -365,6 +433,7 @@ def price_intelligence():
         else:
             selected_district = ""
 
+        # Commodity filter
         if selected_crop in commodities:
             filtered = filtered[
                 filtered["Commodity"] == selected_crop
@@ -372,7 +441,7 @@ def price_intelligence():
         else:
             selected_crop = ""
 
-        # Show the newest arrival dates first.
+        # Newest records first
         filtered = filtered.sort_values(
             by=["_date", "District", "Commodity"],
             ascending=[False, True, True],
@@ -407,6 +476,7 @@ def price_intelligence():
         )
 
     except (OSError, ValueError, pd.errors.ParserError) as error:
+
         empty_data["data_error"] = (
             "Could not read the government CSV. "
             "Check the file and its format. "
@@ -422,7 +492,6 @@ def price_intelligence():
             page="price_intelligence",
             **empty_data
         )
-
 
 # --------------------------------------------------
 # BOOK A CROP

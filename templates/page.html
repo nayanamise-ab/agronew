@@ -1,525 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>SMARTFARM CONNECT</title>
+    <title>AGRO HUB</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <style>
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+/* =========================================
+   AGRO HUB - COMPLETE RESPONSIVE STYLING
+========================================= */
+:root{--green:#1d633b;--green-dark:#123f29;--green-light:#eaf5ed;--gold:#e9c96b;--ink:#203328;--muted:#68766d;--white:#fff;--line:#e2eae4;--shadow:0 12px 35px rgba(24,65,40,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f8f5;color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.6}
+body>.card{width:min(1200px,94%);margin:24px auto 50px;background:transparent}
+h1,h2,h3{line-height:1.25;color:var(--green-dark);margin-top:0}
+h2{font-size:clamp(24px,3vw,34px)}h3{font-size:20px}
+p{color:var(--muted)}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+.nav{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:22px}
+.nav a{padding:9px 14px;border-radius:9px;font-weight:650}.nav a:hover{background:var(--green-light);text-decoration:none}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:10px;padding:12px 19px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:.2s ease;text-decoration:none}
+button:hover,.button:hover{background:var(--green-dark);color:#fff;transform:translateY(-1px);text-decoration:none}
+.button.secondary,button.secondary{background:#edf3ee;color:var(--green-dark);border:1px solid #d8e5da}.button.secondary:hover,button.secondary:hover{background:#dfece2}
+.message,.warning{padding:13px 16px;margin:14px 0;border-radius:10px;background:#fff5d9;border:1px solid #f0dfa7;color:#755a16}
+.center{text-align:center;margin:22px auto}.price{font-size:20px;font-weight:800;color:var(--green)}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 26px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
+.brand{font-size:23px;font-weight:900;color:var(--green-dark);letter-spacing:.5px}.site-header>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+.section-title{text-align:center;margin:55px 0 25px}.section-title p{margin:0}
+.features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.feature-card,.dashboard-card,.dashboard-price,.item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:var(--shadow)}
+.feature-card img{width:100%;height:155px;object-fit:cover;border-radius:12px;margin-bottom:14px}.feature-card h3{margin-bottom:8px}.feature-card p{margin-bottom:0}
+.about-section{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;margin:65px 0;padding:30px;background:#fff;border-radius:22px;box-shadow:var(--shadow)}
+.about-image img{width:100%;height:330px;object-fit:cover;border-radius:16px}.about-content p{line-height:1.8}
+.site-footer{background:#123f29;color:#fff;padding:32px;border-radius:20px}.site-footer p,.site-footer h2,.site-footer h3{color:#eaf5ed}.footer-content{display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px}.footer-links,.footer-info{display:flex;flex-direction:column;gap:7px}.footer-links a{color:#eaf5ed}.footer-bottom{border-top:1px solid #ffffff30;margin-top:22px;padding-top:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.footer-bottom p{margin:0;font-size:13px}
+.login-layout{display:grid;grid-template-columns:1fr 1fr;max-width:950px;min-height:570px;margin:35px auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.login-welcome{display:flex;flex-direction:column;justify-content:center;padding:55px;background:linear-gradient(145deg,#123f29,#2b8050);color:#fff}.login-welcome h1,.login-welcome p{color:#fff}.login-welcome h1{font-size:clamp(30px,4vw,43px);margin:10px 0}.login-leaf{font-size:42px}.login-brand{font-size:14px;font-weight:900;letter-spacing:2px;color:#f4d778!important}.login-note{margin-top:22px;padding:16px;border:1px solid #ffffff40;border-radius:13px;background:#ffffff12}.login-note p{margin:0;color:#f0f7f1}
+.login-form-area{padding:45px 48px;align-self:center}.login-form-area h2{margin-bottom:5px}.login-subtitle{margin-top:0;margin-bottom:25px}
+label{display:block;margin:15px 0 7px;font-weight:700;color:#30483a}input,select,textarea{width:100%;padding:13px 14px;border:1px solid #d5e0d7;border-radius:10px;background:#fff;color:var(--ink);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#4d9566;box-shadow:0 0 0 3px #4d95661c}.password-box{display:flex;gap:8px;align-items:center}.password-box input{flex:1;min-width:0}.password-toggle{padding:10px 13px;background:#edf3ee;color:var(--green-dark);border:1px solid #d8e5da}.login-submit{width:100%;margin-top:22px}.login-register{text-align:center;margin-top:22px}.login-register a{font-weight:750}
+.dashboard-header{text-align:center;padding:38px 24px;margin:20px 0 30px;border-radius:20px;background:linear-gradient(120deg,#103d27,#287849);border:0;box-shadow:0 14px 35px rgba(16,61,39,.18);color:#fff}.dashboard-header h2,.dashboard-header p{color:#fff}.dashboard-header h2{margin:5px 0;font-size:clamp(26px,3vw,36px)}.dashboard-header p{margin:5px;color:#e8f3eb}.dashboard-welcome-icon{font-size:38px}.dashboard-section-heading{text-align:center;margin:25px 0}.dashboard-section-heading p{margin:0}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px 0}.dashboard-card{transition:transform .25s ease,box-shadow .25s ease;border-radius:18px;border:1px solid #e1ebe3}.dashboard-card:hover,.feature-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,61,39,.15)}.dashboard-card h3{color:#174b2e}.dashboard-card p{margin:8px 0}.dashboard-icon{font-size:34px;margin-bottom:10px;color:#287849}.dashboard-card .button{margin-top:12px}.dashboard-price{margin:25px 0;text-align:center;background:#edf6ee;border:1px solid #d9e9dc}.dashboard-price h3{color:#174b2e}.dashboard-price p{max-width:700px;margin:8px auto 15px}
+form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margin-right:8px}.table-wrap{width:100%;overflow-x:auto;background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:18px 0}table{width:100%;border-collapse:collapse;min-width:850px}th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#eaf4ec;color:var(--green-dark);font-size:13px}tbody tr:hover{background:#f8fbf8}.badge{display:inline-block;padding:5px 10px;border-radius:20px;background:#eaf4ec;color:var(--green);font-size:12px;font-weight:800}
+.item{margin:16px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}.actions form{margin:0}.actions button{margin:0}
+@media(max-width:850px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.login-layout{max-width:760px}.login-welcome{padding:35px}.login-form-area{padding:35px}}
+@media(max-width:600px){body>.card{width:94%;margin:12px auto 30px}.nav{justify-content:center}.nav a{padding:8px 10px;font-size:13px}.site-header{align-items:flex-start;flex-direction:column}.features,.dashboard-grid,.about-section,.login-layout,.footer-content{grid-template-columns:1fr}.about-section{padding:18px;margin:35px 0}.about-image img{height:220px}.login-layout{margin:15px auto}.login-welcome{padding:30px 25px}.login-form-area{padding:28px 23px}.footer-content{gap:20px}.footer-bottom{flex-direction:column}.dashboard-header{padding:25px 15px}}
+
+/* =========================================
+   AGRO HUB - ORIGINAL HOMEPAGE HERO
+========================================= */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:45px;padding:55px 48px;margin:30px 0;min-height:430px;border-radius:22px;background:linear-gradient(125deg,#103d27,#287849);color:#fff;box-shadow:var(--shadow);overflow:hidden}
+.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.15;color:#fff;margin:0 0 20px;font-weight:800}
+.hero p{font-size:17px;line-height:1.85;color:#edf6ef;max-width:620px;margin-bottom:26px}
+.hero-content .button{margin:5px 10px 5px 0}
+.hero-content .button.secondary{background:#fff;color:#17452d;border-color:#fff}
+.hero-art{width:100%;height:340px;border-radius:20px;overflow:hidden;border:4px solid #ffffff30;box-shadow:0 15px 35px #0002}
+.hero-art img{width:100%;height:100%;display:block;object-fit:cover}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:38px 28px;gap:28px}.hero-art{height:290px}}
+@media(max-width:500px){.hero{padding:28px 20px}.hero-art{height:220px}.hero h1{font-size:34px}}
+</style>
 
-:root {
-    --green: #216b3a;
-    --dark-green: #164c2b;
-    --light-green: #eaf4e9;
-    --cream: #f8f8ef;
-    --text: #26352a;
-    --muted: #718074;
-}
-
-body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: var(--cream);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 0;
-}
-
-.card {
-    width: 100%;
-    max-width: 1250px;
-    margin: 0 auto;
-    padding: 25px;
-    background: transparent;
-    box-shadow: none;
-    border-radius: 0;
-}
-
-h1, h2 {
-    color: var(--dark-green);
-}
-
-h1 {
-    font-size: 38px;
-}
-
-h2 {
-    text-align: center;
-    margin: 25px 0;
-}
-
-h3 {
-    color: var(--green);
-    margin-bottom: 10px;
-}
-
-p {
-    margin: 10px 0;
-}
-
-a {
-    color: var(--green);
-}
-
-button, .button {
-    display: inline-block;
-    background: var(--green);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    padding: 12px 22px;
-    text-decoration: none;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-button:hover, .button:hover {
-    background: var(--dark-green);
-    transform: translateY(-2px);
-}
-
-input, select {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0 18px;
-    border: 1px solid #d5dfd4;
-    border-radius: 8px;
-    font-size: 15px;
-}
-
-label {
-    font-weight: 600;
-}
-
-.center {
-    text-align: center;
-}
-
-.nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.nav a {
-    background: white;
-    padding: 10px 17px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.nav a:hover {
-    background: var(--light-green);
-}
-
-.message, .insight {
-    background: var(--light-green);
-    padding: 14px;
-    border-radius: 9px;
-    margin: 15px 0;
-}
-
-.warning {
-    background: #fff3d9;
-    border-left: 4px solid #d99a20;
-    padding: 14px;
-    margin: 15px 0;
-}
-
-.item {
-    background: white;
-    border: 1px solid #e1e9df;
-    border-radius: 14px;
-    padding: 20px;
-    margin: 16px 0;
-    box-shadow: 0 4px 15px #00000008;
-    overflow-wrap: anywhere;
-}
-
-.price {
-    color: var(--green);
-    font-size: 23px;
-    font-weight: bold;
-}
-
-.secondary {
-    background: #53665a;
-}
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.actions form {
-    flex: 1;
-    min-width: 120px;
-}
-
-.actions button {
-    width: 100%;
-}
-
-.table-wrap {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 15px 0;
-    background: white;
-    font-size: 14px;
-}
-
-th, td {
-    border: 1px solid #d8e5d8;
-    padding: 12px;
-    text-align: left;
-    white-space: nowrap;
-}
-
-th {
-    background: var(--light-green);
-}
-
-.muted {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* Homepage design */
-
-.site-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 15px 5%;
-    background: white;
-    border-radius: 14px;
-}
-
-.brand {
-    font-size: 25px;
-    font-weight: 800;
-    color: var(--dark-green);
-}
-
-.hero {
-    margin-top: 25px;
-    padding: 75px 45px;
-    border-radius: 22px;
-    background: linear-gradient(120deg, #164c2b, #38834d);
-    color: white;
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    align-items: center;
-    gap: 25px;
-}
-
-.hero h1 {
-    color: white;
-    font-size: clamp(34px, 5vw, 55px);
-    line-height: 1.15;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    color: #e5f3e6;
-    font-size: 17px;
-    max-width: 600px;
-    margin-bottom: 25px;
-}
-
-.hero .button {
-    background: #f4d77b;
-    color: #23452b;
-}
-
-.hero-art {
-    text-align: center;
-}
-
-.hero-art img {
-    width: 100%;
-    max-width: 450px;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 10px 25px #00000030;
-}
-
-.section-title {
-    text-align: center;
-    margin: 55px 0 25px;
-}
-
-.section-title h2 {
-    font-size: 30px;
-    margin-bottom: 8px;
-}
-
-.features {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin: 25px 0;
-}
-
-.feature-card {
-    background: white;
-    padding: 18px;
-    border-radius: 18px;
-    text-align: center;
-    border: 1px solid #e5ece3;
-    box-shadow: 0 6px 20px #00000012;
-    transition: 0.3s;
-    overflow: hidden;
-}
-
-.feature-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 25px #00000020;
-}
-
-.feature-card img {
-    width: 100%;
-    height: 170px;
-    object-fit: cover;
-    border-radius: 12px;
-    margin-bottom: 15px;
-}
-
-
-.feature-icon {
-    font-size: 42px;
-    margin-bottom: 12px;
-}
-
-.about-section {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-    background: white;
-    padding: 35px;
-    border-radius: 20px;
-    margin: 50px 0 25px;
-    box-shadow: 0 6px 20px #00000010;
-}
-.about-image img {
-    width: 100%;
-    height: 350px;
-    object-fit: cover;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px #00000018;
-}
-
-.about-content h2 {
-    text-align: left;
-    margin: 0 0 15px;
-}
-
-.about-content p {
-    color: #59685c;
-    margin-bottom: 18px;
-}
-
-@media (max-width: 700px) {
-    .about-section {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-.site-footer {
-    background: #164c2b;
-    color: white;
-    padding: 40px 30px 20px;
-    margin-top: 45px;
-    border-radius: 18px;
-}
-
-.footer-content {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 30px;
-    padding-bottom: 30px;
-}
-
-.footer-brand h2 {
-    color: white;
-    font-size: 23px;
-    margin-bottom: 12px;
-}
-
-.footer-content h3 {
-    color: #f4d77b;
-    margin-bottom: 15px;
-}
-
-.footer-content p {
-    color: #e5f3e6;
-}
-
-.footer-links a {
-    display: block;
-    color: white;
-    text-decoration: none;
-    margin: 10px 0;
-}
-
-.footer-links a:hover {
-    color: #f4d77b;
-}
-
-.footer-bottom {
-    border-top: 1px solid #ffffff40;
-    padding-top: 18px;
-    text-align: center;
-    font-size: 13px;
-}
-
-.footer-bottom p {
-    color: #e5f3e6;
-}
-
-@media (max-width: 700px) {
-    .footer-content {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-.site-footer p {
-    color: #e5f3e6;
-}
-
-@media (max-width: 800px) {
-    .features {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding: 40px 25px;
-    }
-
-    .hero-art {
-        font-size: 75px;
-    }
-}
-
-@media (max-width: 500px) {
-    .features {
-        grid-template-columns: 1fr;
-    }
-
-    .site-header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .hero {
-        padding: 30px 20px;
-    }
-
-    .card {
-        padding: 12px;
-    }
-}
-/* Your dashboard CSS */
-.dashboard-header {
-    background: linear-gradient(120deg, #164c2b, #38834d);
-}/* Dashboard design */
-
-.dashboard-header {
-    background: linear-gradient(120deg, #164c2b, #38834d);
-    color: white;
-    padding: 35px;
-    border-radius: 20px;
-    margin: 20px 0;
-}
-
-.dashboard-header h2 {
-    color: white;
-    text-align: left;
-    margin: 0 0 10px;
-    font-size: 30px;
-}
-
-.dashboard-header p {
-    color: #e5f3e6;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    margin: 25px 0;
-}
-
-.dashboard-card {
-    background: white;
-    padding: 25px;
-    border-radius: 17px;
-    border: 1px solid #e1e9df;
-    box-shadow: 0 6px 20px #00000010;
-    transition: 0.3s;
-}
-
-.dashboard-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px #00000018;
-}
-
-.dashboard-card h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-
-.dashboard-card p {
-    color: #718074;
-    margin-bottom: 18px;
-}
-
-.dashboard-icon {
-    font-size: 35px;
-    margin-bottom: 12px;
-}
-
-.dashboard-price {
-    background: #eaf4e9;
-    padding: 22px;
-    border-radius: 15px;
-    margin-top: 25px;
-}
-
-@media (max-width: 600px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-header {
-        padding: 25px;
-    }
-
-    .dashboard-header h2 {
-        font-size: 24px;
-    }
-}
-    </style>
 </head>
 
 <body>
@@ -547,7 +84,7 @@ th {
 {% if page == "home" %}
 
 <header class="site-header">
-    <div class="brand">🌾 SMARTFARM CONNECT</div>
+    <div class="brand">🌾 AGRO HUB</div>
     <div>
         <a class="button secondary" href="{{ url_for('login') }}">Login</a>
         <a class="button" href="{{ url_for('register') }}">Join Now</a>
@@ -555,25 +92,24 @@ th {
 </header>
 
 <section class="hero">
-    <div>
+    <div class="hero-content">
         <h1>Growing Together, Connecting Markets.</h1>
         <p>
-            Empowering farmers and buyers through a smarter agricultural
-            marketplace. Discover crops, explore market prices and connect
-            directly with one another.
+            Empowering farmers and buyers through a smarter agricultural marketplace.
+            Discover crops, explore market prices and connect directly with one another.
         </p>
         <a class="button" href="{{ url_for('register') }}">Get Started</a>
         <a class="button secondary" href="{{ url_for('login') }}">Login</a>
     </div>
-<div class="hero-art">
-    <img
-        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
-        alt="Beautiful green agricultural farmland">
-</div>
+    <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+             alt="Beautiful green agricultural farmland">
+    </div>
 </section>
 
+
 <div class="section-title">
-    <h2>What SmartFarm Connect Offers</h2>
+    <h2>What AGRO HUB Offers</h2>
     <p>Everything you need for a smarter farming marketplace.</p>
 </div>
 
@@ -617,10 +153,10 @@ th {
     </div>
 
     <div class="about-content">
-        <h2>About SmartFarm Connect</h2>
+        <h2>About AGRO HUB</h2>
 
         <p>
-            SmartFarm Connect is a digital agricultural marketplace
+            AGRO HUB is a digital agricultural marketplace
             designed to connect farmers and buyers on one platform.
         </p>
 
@@ -642,7 +178,7 @@ th {
     <div class="footer-content">
 
         <div class="footer-brand">
-            <h2>🌾 SMARTFARM CONNECT</h2>
+            <h2>🌾 AGRO HUB</h2>
             <p>Connecting Farmers. Empowering Agriculture. Growing Together.</p>
         </div>
 
@@ -662,85 +198,209 @@ th {
     </div>
 
     <div class="footer-bottom">
-        <p>© 2026 SmartFarm Connect. All Rights Reserved.</p>
+        <p>© 2026 AGRO HUB. All Rights Reserved.</p>
         <p>Made with 🌱 for a better agricultural future.</p>
     </div>
 
 </footer>
+
 {% elif page == "register" %}
 
+<section class="login-layout">
+
+    <!-- LEFT WELCOME SECTION -->
+    <div class="login-welcome">
+
+        <div class="login-leaf">🌱</div>
+
+        <p class="login-brand">AGRO HUB</p>
+
+        <h1>Join Our Community!</h1>
+
+        <p>
+            Create your account and become part of
+            a smarter agricultural marketplace.
+        </p>
+
+        <div class="login-note">
+            <p>
+                🌾 Farmers can showcase their crops.
+                🛒 Buyers can discover fresh produce.
+                Connect, grow and succeed together!
+            </p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT REGISTER SECTION -->
+    <div class="login-form-area">
 
         <h2>Create Account</h2>
 
+        <p class="login-subtitle">
+            Fill in your details to get started.
+        </p>
+
         <form method="POST">
-            <label>Full name</label>
-            <input name="name" maxlength="100" required>
 
-            <label>Email</label>
-            <input name="email" type="email" maxlength="120" required>
+            <label for="register-name">Full Name</label>
+            <input
+                type="text"
+                id="register-name"
+                name="name"
+                maxlength="100"
+                placeholder="Enter your full name"
+                required
+            >
 
-            <label>Password (at least 8 characters)</label>
-            <input name="password" type="password" minlength="8" required>
+            <label for="register-email">Email Address</label>
+            <input
+                type="email"
+                id="register-email"
+                name="email"
+                maxlength="120"
+                placeholder="Enter your email address"
+                autocomplete="email"
+                required
+            >
 
-            <label>Account type</label>
-            <select name="role" required>
-                <option value="farmer">Farmer</option>
-                <option value="buyer">Buyer</option>
+            <label for="register-password">Password</label>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="register-password"
+                    name="password"
+                    minlength="8"
+                    placeholder="At least 8 characters"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    onclick="toggleRegisterPassword()"
+                >
+                    Show
+                </button>
+            </div>
+
+            <label for="register-role">Account Type</label>
+
+            <select id="register-role" name="role" required>
+                <option value="">Select Account Type</option>
+                <option value="farmer">🌾 Farmer</option>
+                <option value="buyer">🛒 Buyer</option>
             </select>
 
-            <button type="submit">Register</button>
+            <button type="submit" class="login-submit">
+                Create My Account →
+            </button>
+
         </form>
 
-        <p>
-            <a href="{{ url_for('login') }}">
-                Already registered? Login
-            </a>
+        <p class="login-register">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
         </p>
+
+    </div>
+
+</section>
 
 
 {% elif page == "login" %}
 
-<h2>Login</h2>
+<!-- YOUR NEW LOGIN CODE STARTS HERE -->
 
-<form method="POST">
+<section class="login-layout">
 
-    <label>Email</label>
-    <input name="email" type="email" required>
+    <div class="login-welcome">
+        <div class="login-leaf">🌾</div>
+        <p class="login-brand">AGRO HUB</p>
+        <h1>Welcome Back!</h1>
+        <p>
+            Connecting Farmers with Buyers and Markets.
+            Your agricultural marketplace is just one login away.
+        </p>
+        <div class="login-note">
+            <p>
+                🌱 Grow your business. Discover fresh crops.
+                Connect directly with farmers and buyers.
+            </p>
+        </div>
+    </div>
 
-    <label>Password</label>
-    <input name="password" type="password" required>
+    <div class="login-form-area">
+        <h2>Login</h2>
+        <p class="login-subtitle">
+            Enter your account details to continue.
+        </p>
 
-    <label>Login As</label>
-    <select name="role" required>
-        <option value="">Select Account Type</option>
-        <option value="farmer">Farmer</option>
-        <option value="buyer">Buyer</option>
-    </select>
+        <form method="POST">
 
-    <button type="submit">Login</button>
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email"
+                   name="email"
+                   placeholder="Enter your email address"
+                   autocomplete="email" required>
 
-</form>
+            <label for="login-password">Password</label>
+            <div class="password-box">
+                <input type="password" id="login-password"
+                       name="password"
+                       placeholder="Enter your password"
+                       autocomplete="current-password" required>
 
-<p>
-    <a href="{{ url_for('register') }}">Create an account</a>
-</p>
+                <button type="button"
+                        class="password-toggle"
+                        onclick="toggleLoginPassword()">
+                    Show
+                </button>
+            </div>
+
+            <label for="login-role">Login As</label>
+            <select id="login-role" name="role" required>
+                <option value="">Select Account Type</option>
+                <option value="farmer">🌾 Farmer</option>
+                <option value="buyer">🛒 Buyer</option>
+            </select>
+
+            <button type="submit" class="login-submit">
+                Login to Your Account →
+            </button>
+
+        </form>
+
+        <p class="login-register">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create an account</a>
+        </p>
+    </div>
+
+</section>
+
+<!-- YOUR NEW LOGIN CODE ENDS HERE -->
 
 
 {% elif page == "dashboard" %}
 
 <div class="dashboard-header">
-    <h2>Welcome, {{ current_user.name }}! 🌾</h2>
+    <div class="dashboard-welcome-icon">🌾</div>
+    <h2>Welcome, {{ current_user.name }}!</h2>
     <p>
         You are logged in as
         <strong>{{ current_user.role|title }}</strong>.
     </p>
-    <p>Welcome to your SmartFarm Connect dashboard.</p>
+    <p>Your AGRO HUB journey starts here.</p>
 </div>
 
 {% if current_user.role == "farmer" %}
 
-<h2>Farmer Dashboard</h2>
-<p class="center">Manage your crops and connect with buyers.</p>
+<div class="dashboard-section-heading">
+    <h2>Farmer Dashboard</h2>
+    <p>Manage your crops and connect directly with buyers.</p>
+</div>
 
 <div class="dashboard-grid">
 
@@ -748,29 +408,31 @@ th {
         <div class="dashboard-icon">🌱</div>
         <h3>Add a Crop</h3>
         <p>Publish your agricultural produce for buyers.</p>
-        <a class="button" href="{{ url_for('add_crop') }}">Add Crop</a>
+        <a class="button" href="{{ url_for('add_crop') }}">Add Crop →</a>
     </div>
 
     <div class="dashboard-card">
         <div class="dashboard-icon">🥬</div>
         <h3>View Crop Listings</h3>
-        <p>Explore the available crop listings.</p>
-        <a class="button" href="{{ url_for('crop_listings') }}">View Listings</a>
+        <p>Explore available agricultural crop listings.</p>
+        <a class="button" href="{{ url_for('crop_listings') }}">View Listings →</a>
     </div>
 
     <div class="dashboard-card">
         <div class="dashboard-icon">📦</div>
         <h3>Booking Requests</h3>
-        <p>View and manage requests from buyers.</p>
-        <a class="button" href="{{ url_for('farmer_bookings') }}">Manage Requests</a>
+        <p>View and manage requests received from buyers.</p>
+        <a class="button" href="{{ url_for('farmer_bookings') }}">Manage Requests →</a>
     </div>
 
 </div>
 
 {% else %}
 
-<h2>Buyer Dashboard</h2>
-<p class="center">Discover fresh produce directly from farmers.</p>
+<div class="dashboard-section-heading">
+    <h2>Buyer Dashboard</h2>
+    <p>Discover fresh produce directly from farmers.</p>
+</div>
 
 <div class="dashboard-grid">
 
@@ -778,14 +440,14 @@ th {
         <div class="dashboard-icon">🛒</div>
         <h3>Browse Crops</h3>
         <p>Explore agricultural products available from farmers.</p>
-        <a class="button" href="{{ url_for('crop_listings') }}">Browse Crops</a>
+        <a class="button" href="{{ url_for('crop_listings') }}">Browse Crops →</a>
     </div>
 
     <div class="dashboard-card">
         <div class="dashboard-icon">📋</div>
         <h3>My Bookings</h3>
         <p>Track your crop booking requests and their status.</p>
-        <a class="button" href="{{ url_for('my_bookings') }}">View My Bookings</a>
+        <a class="button" href="{{ url_for('my_bookings') }}">View Bookings →</a>
     </div>
 
 </div>
@@ -793,15 +455,19 @@ th {
 {% endif %}
 
 <div class="dashboard-price">
-    <h3>📊 Government Market Price Intelligence</h3>
-    <p>Explore government-reported agricultural market prices.</p>
+    <div class="dashboard-icon">📊</div>
+    <h3>Government Market Price Intelligence</h3>
+    <p>
+        Explore government-reported agricultural market prices
+        and make better farming and purchasing decisions.
+    </p>
     <a class="button" href="{{ url_for('price_intelligence') }}">
-        Explore Market Prices
+        Explore Market Prices →
     </a>
 </div>
 
-
 {% elif page == "add_crop" %}
+
 
 <div class="dashboard-header">
     <h2>🌱 Add Your Crop</h2>
@@ -827,9 +493,42 @@ th {
         <input type="number" name="price"
                placeholder="Enter price" min="0.01" step="0.01" required>
 
-        <label>Location</label>
-        <input type="text" name="location"
-               placeholder="Enter your village or city" required>
+<label>Select District</label>
+<select name="location" required>
+    <option value="">Choose your district</option>
+    <option value="Bagalkote">Bagalkote</option>
+    <option value="Ballari">Ballari</option>
+    <option value="Belagavi">Belagavi</option>
+    <option value="Bengaluru Rural">Bengaluru Rural</option>
+    <option value="Bengaluru South">Bengaluru South</option>
+    <option value="Bengaluru Urban">Bengaluru Urban</option>
+    <option value="Bidar">Bidar</option>
+    <option value="Chamarajanagar">Chamarajanagar</option>
+    <option value="Chikkaballapura">Chikkaballapura</option>
+    <option value="Chikkamagaluru">Chikkamagaluru</option>
+    <option value="Chitradurga">Chitradurga</option>
+    <option value="Dakshina Kannada">Dakshina Kannada</option>
+    <option value="Davanagere">Davanagere</option>
+    <option value="Dharwad">Dharwad</option>
+    <option value="Gadag">Gadag</option>
+    <option value="Hassan">Hassan</option>
+    <option value="Haveri">Haveri</option>
+    <option value="Kalaburagi">Kalaburagi</option>
+    <option value="Kodagu">Kodagu</option>
+    <option value="Kolar">Kolar</option>
+    <option value="Koppal">Koppal</option>
+    <option value="Mandya">Mandya</option>
+    <option value="Mysuru">Mysuru</option>
+    <option value="Raichur">Raichur</option>
+    <option value="Shivamogga">Shivamogga</option>
+    <option value="Tumakuru">Tumakuru</option>
+    <option value="Udupi">Udupi</option>
+    <option value="Uttara Kannada">Uttara Kannada</option>
+    <option value="Vijayanagara">Vijayanagara</option>
+    <option value="Vijayapura">Vijayapura</option>
+    <option value="Yadgir">Yadgir</option>
+</select>
+
 
         <button type="submit">🌾 Publish Crop</button>
 
@@ -850,7 +549,6 @@ th {
         Back to Dashboard
     </a>
 </p>
-
 
 {% elif page == "crops" %}
 
@@ -932,17 +630,42 @@ th {
 
     <form method="GET" action="{{ url_for('price_intelligence') }}">
 
-        <label>Select District</label>
-        <select name="district">
-            <option value="">All Districts</option>
 
-            {% for district in districts %}
-                <option value="{{ district }}"
-                    {% if selected_district == district %}selected{% endif %}>
-                    {{ district }}
-                </option>
-            {% endfor %}
-        </select>
+<label>Select District</label>
+<select name="district">
+    <option value="">All Districts</option>
+    <option value="Bagalkote">Bagalkote</option>
+    <option value="Ballari">Ballari</option>
+    <option value="Belagavi">Belagavi</option>
+    <option value="Bengaluru Rural">Bengaluru Rural</option>
+    <option value="Bengaluru South">Bengaluru South</option>
+    <option value="Bengaluru Urban">Bengaluru Urban</option>
+    <option value="Bidar">Bidar</option>
+    <option value="Chamarajanagar">Chamarajanagar</option>
+    <option value="Chikkaballapura">Chikkaballapura</option>
+    <option value="Chikkamagaluru">Chikkamagaluru</option>
+    <option value="Chitradurga">Chitradurga</option>
+    <option value="Dakshina Kannada">Dakshina Kannada</option>
+    <option value="Davanagere">Davanagere</option>
+    <option value="Dharwad">Dharwad</option>
+    <option value="Gadag">Gadag</option>
+    <option value="Hassan">Hassan</option>
+    <option value="Haveri">Haveri</option>
+    <option value="Kalaburagi">Kalaburagi</option>
+    <option value="Kodagu">Kodagu</option>
+    <option value="Kolar">Kolar</option>
+    <option value="Koppal">Koppal</option>
+    <option value="Mandya">Mandya</option>
+    <option value="Mysuru">Mysuru</option>
+    <option value="Raichur">Raichur</option>
+    <option value="Shivamogga">Shivamogga</option>
+    <option value="Tumakuru">Tumakuru</option>
+    <option value="Udupi">Udupi</option>
+    <option value="Uttara Kannada">Uttara Kannada</option>
+    <option value="Vijayanagara">Vijayanagara</option>
+    <option value="Vijayapura">Vijayapura</option>
+    <option value="Yadgir">Yadgir</option>
+</select>
 
         <label>Select Crop / Commodity</label>
         <select name="crop">
@@ -1212,5 +935,34 @@ th {
     {% endif %}
 
 </div>
+
+<script>
+function toggleRegisterPassword() {
+
+    const passwordField = document.getElementById("register-password");
+    const toggleButton = passwordField.parentElement.querySelector(".password-toggle");
+
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+        toggleButton.textContent = "Hide";
+    } else {
+        passwordField.type = "password";
+        toggleButton.textContent = "Show";
+    }
+
+}
+function toggleLoginPassword() {
+    const passwordField = document.getElementById("login-password");
+    const toggleButton = passwordField.parentElement.querySelector(".password-toggle");
+    if (passwordField.type === "password") {
+        passwordField.type = "text";
+        toggleButton.textContent = "Hide";
+    } else {
+        passwordField.type = "password";
+        toggleButton.textContent = "Show";
+    }
+}
+</script>
+
 </body>
 </html>

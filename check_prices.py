@@ -34,7 +34,7 @@ def load_prices():
 
         rows = list(reader)
 
-    print("\nSMARTFARM CONNECT - PRICE DATA CHECK")
+    print("\nAGRO HUB - PRICE DATA CHECK")
     print("-" * 40)
     print("CSV file:", CSV_FILE.name)
     print("Total records:", len(rows))
