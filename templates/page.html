@@ -286,13 +286,12 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
             </div>
 
             <label for="register-role">Account Type</label>
-
-            <select id="register-role" name="role" required>
-                <option value="">Select Account Type</option>
-                <option value="farmer">🌾 Farmer</option>
-                <option value="buyer">🛒 Buyer</option>
-            </select>
-
+<select id="register-role" name="role" required>
+    <option value="">Select Account Type</option>
+    <option value="farmer">🌾 Farmer</option>
+    <option value="buyer">🛒 Buyer</option>
+    <option value="market_vendor">🏪 Market Vendor</option>
+</select>
             <button type="submit" class="login-submit">
                 Create My Account →
             </button>
@@ -361,10 +360,11 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
 
             <label for="login-role">Login As</label>
             <select id="login-role" name="role" required>
-                <option value="">Select Account Type</option>
-                <option value="farmer">🌾 Farmer</option>
-                <option value="buyer">🛒 Buyer</option>
-            </select>
+    <option value="">Select Account Type</option>
+    <option value="farmer">🌾 Farmer</option>
+    <option value="buyer">🛒 Buyer</option>
+    <option value="market_vendor">🏪 Market Vendor</option>
+</select>
 
             <button type="submit" class="login-submit">
                 Login to Your Account →
@@ -402,8 +402,18 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
     <p>Manage your crops and connect directly with buyers.</p>
 </div>
 
+
 <div class="dashboard-grid">
 
+    <!-- Add Crop card -->
+
+    <!-- View Crop Listings card -->
+
+    <!-- Booking Requests card -->
+
+    <!-- Collect Market Waste card -->
+
+    <!-- My Waste Requests card -->
     <div class="dashboard-card">
         <div class="dashboard-icon">🌱</div>
         <h3>Add a Crop</h3>
@@ -424,10 +434,27 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
         <p>View and manage requests received from buyers.</p>
         <a class="button" href="{{ url_for('farmer_bookings') }}">Manage Requests →</a>
     </div>
+<div class="dashboard-card">
+    <div class="dashboard-icon">📋</div>
+    <h3>My Waste Requests</h3>
+    <p>Track whether market vendors have accepted or rejected your waste collection requests.</p>
+    <a class="button" href="{{ url_for('farmer_waste_requests') }}">
+        Track Requests →
+    </a>
+</div>
+    <div class="dashboard-card">
+        <div class="dashboard-icon">♻️</div>
+        <h3>Collect Market Waste</h3>
+        <p>Find unused vegetables and fruits from markets and use them for composting.</p>
+        <a class="button" href="{{ url_for('available_market_waste') }}">
+            Explore Market Waste →
+        </a>
+    </div>
 
 </div>
 
-{% else %}
+
+{% elif current_user.role == "buyer" %}
 
 <div class="dashboard-section-heading">
     <h2>Buyer Dashboard</h2>
@@ -435,7 +462,6 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
 </div>
 
 <div class="dashboard-grid">
-
     <div class="dashboard-card">
         <div class="dashboard-icon">🛒</div>
         <h3>Browse Crops</h3>
@@ -449,7 +475,36 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
         <p>Track your crop booking requests and their status.</p>
         <a class="button" href="{{ url_for('my_bookings') }}">View Bookings →</a>
     </div>
+</div>
 
+{% elif current_user.role == "market_vendor" %}
+
+<div class="dashboard-section-heading">
+    <h2>🏪 Market Vendor Dashboard</h2>
+    <p>Manage market waste and help turn organic waste into valuable compost.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🥬</div>
+        <h3>Add Market Waste</h3>
+        <p>Upload details about unused and spoiled vegetables and fruits.</p>
+        <a class="button" href="{{ url_for('add_market_waste') }}">Add Waste →</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">📦</div>
+        <h3>Manage Waste Listings</h3>
+        <p>View and manage the organic waste available in your market.</p>
+        <a class="button" href="{{ url_for('manage_waste_listings') }}">View Listings →</a>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🌱</div>
+        <h3>Waste Requests</h3>
+        <p>See farmers interested in collecting your market waste.</p>
+        <a class="button" href="{{ url_for('waste_requests') }}">View Requests →</a>
+    </div>
 </div>
 
 {% endif %}
@@ -466,9 +521,109 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
     </a>
 </div>
 
+
+{% elif page == "add_market_waste" %}
+
+<div class="dashboard-header">
+    <h2>🥬 Add Market Waste</h2>
+    <p>List unused and spoiled organic vegetables and fruits for composting.</p>
+</div>
+
+<div class="dashboard-card" style="max-width: 700px; margin: 25px auto;">
+
+    <h3>Market Waste Information</h3>
+    <p>Enter the details of the organic waste available in your market.</p>
+
+    <form method="POST">
+
+        <label>Waste Type</label>
+        <select name="waste_type" required>
+            <option value="">Select Waste Type</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Mixed Organic Waste">Mixed Organic Waste</option>
+        </select>
+
+        <label>Description</label>
+        <textarea name="description"
+                  placeholder="Describe the available organic waste"
+                  required></textarea>
+
+        <label>Quantity (in kg)</label>
+        <input type="number" name="quantity"
+               placeholder="Enter quantity"
+               min="1" step="0.01" required>
+
+        <label>Market Location</label>
+        <input type="text" name="location"
+               placeholder="Enter market location"
+               required>
+
+        <button type="submit" class="login-submit">
+            Submit Waste Listing →
+        </button>
+
+    </form>
+</div>
+
+{% elif page == "waste_requests" %}
+
+<div class="dashboard-header">
+    <h2>🌱 Waste Collection Requests</h2>
+    <p>Review farmers' requests to collect organic market waste.</p>
+</div>
+
+<div class="dashboard-card" style="max-width: 1000px; margin: 25px auto;">
+
+    <h3>Farmer Requests</h3>
+    <p>Accept or reject requests from farmers.</p>
+
+    {% if waste_requests %}
+
+        {% for item in waste_requests %}
+
+        <div class="dashboard-card" style="margin: 20px 0;">
+
+            <h3>{{ item.waste_listing.waste_type }}</h3>
+
+            <p><strong>Farmer:</strong> {{ item.farmer.name }}</p>
+            <p><strong>Requested Quantity:</strong> {{ item.quantity_kg }} kg</p>
+            <p><strong>Market Location:</strong> {{ item.waste_listing.location }}</p>
+            <p><strong>Status:</strong> {{ item.status }}</p>
+
+            {% if item.status == "Pending" %}
+
+<form method="POST"
+      action="{{ url_for('update_waste_request', request_id=item.id) }}">
+
+    <button type="submit" name="decision"
+            value="Accepted" class="button">
+        Accept Request
+    </button>
+
+    <button type="submit" name="decision"
+            value="Rejected" class="button">
+        Reject Request
+    </button>
+
+</form>
+
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No waste collection requests received yet.</p>
+
+    {% endif %}
+
+</div>
+
 {% elif page == "add_crop" %}
-
-
 <div class="dashboard-header">
     <h2>🌱 Add Your Crop</h2>
     <p>Share your fresh agricultural produce with buyers.</p>
@@ -541,6 +696,137 @@ form{margin:12px 0}form button{margin-top:16px}.dashboard-card form button{margi
         Back to Dashboard
     </a>
 </p>
+
+{% elif page == "manage_waste_listings" %}
+
+<div class="dashboard-header">
+    <h2>📦 Manage Waste Listings</h2>
+    <p>View the organic waste available in your market.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    {% for waste in waste_listings %}
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🥬</div>
+
+        <h3>{{ waste.waste_type }}</h3>
+
+        <p>📝 {{ waste.description }}</p>
+        <p>📦 Quantity: {{ waste.quantity_kg }} kg</p>
+        <p>📍 Location: {{ waste.location }}</p>
+        <p>📌 Status: {{ waste.status }}</p>
+
+    </div>
+
+    {% else %}
+
+    <p class="center">You have not added any waste listings yet.</p>
+
+    {% endfor %}
+
+</div>
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+{% elif page == "farmer_waste_requests" %}
+
+<div class="dashboard-header">
+    <h2>📦 My Waste Collection Requests</h2>
+    <p>Track the status of your organic waste collection requests.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    {% for item in waste_requests %}
+
+    <div class="dashboard-card">
+
+        <div class="dashboard-icon">🌱</div>
+
+        <h3>{{ item.waste_listing.waste_type }}</h3>
+
+        <p><strong>Quantity:</strong> {{ item.quantity_kg }} kg</p>
+
+        <p><strong>Market Location:</strong>
+            {{ item.waste_listing.location }}
+        </p>
+
+        <p><strong>Request Status:</strong>
+
+            {% if item.status == "Accepted" %}
+                <span style="color: green;">✓ Accepted</span>
+
+            {% elif item.status == "Rejected" %}
+                <span style="color: red;">✗ Rejected</span>
+
+            {% else %}
+                <span style="color: orange;">⏳ Pending</span>
+            {% endif %}
+
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="dashboard-card">
+        <h3>No Requests Yet</h3>
+        <p>You have not requested any market waste yet.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<p class="center">
+    <a class="button secondary" href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+</p>
+
+
+{% elif page == "available_market_waste" %}
+
+<div class="dashboard-header">
+    <h2>♻️ Available Market Waste</h2>
+    <p>Find organic vegetable and fruit waste available for composting.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    {% for waste in waste_listings %}
+
+    <div class="dashboard-card">
+        <div class="dashboard-icon">🥬</div>
+
+        <h3>{{ waste.waste_type }}</h3>
+        <p>📝 {{ waste.description }}</p>
+        <p>📦 Available Quantity: {{ waste.quantity_kg }} kg</p>
+        <p>📍 Location: {{ waste.location }}</p>
+
+        <form method="POST"
+              action="{{ url_for('request_market_waste', waste_id=waste.id) }}">
+
+            <label>Quantity Required (kg)</label>
+            <input type="number" name="quantity"
+                   min="1" max="{{ waste.quantity_kg }}"
+                   step="0.01" required>
+
+            <button type="submit">Request Waste Collection →</button>
+        </form>
+    </div>
+
+    {% else %}
+
+    <p class="center">No organic market waste is currently available.</p>
+
+    {% endfor %}
 
 </div>
 

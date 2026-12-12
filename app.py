@@ -14,7 +14,14 @@ from datetime import datetime
 import pandas as pd
 import math
 
-from models import db, User, CropListing, Booking
+from models import (
+    db,
+    User,
+    CropListing,
+    Booking,
+    WasteListing,
+    WasteRequest
+)
 
 
 # --------------------------------------------------
@@ -67,11 +74,9 @@ def login():
         email = request.form.get("email", "").strip().lower()
         password = request.form.get("password", "")
         role = request.form.get("role", "")
-
-        if role not in ("farmer", "buyer"):
-            flash("Please select Farmer or Buyer.")
+        if role not in ("farmer", "buyer", "market_vendor"):
+            flash("Please select Farmer, Buyer or Market Vendor.")
             return render_template("page.html", page="login")
-
         user = User.query.filter_by(
             email=email,
             role=role
@@ -108,8 +113,7 @@ def register():
 
         elif len(password) < 8:
             flash("Password must contain at least 8 characters.")
-
-        elif role not in ("farmer", "buyer"):
+        elif role not in ("farmer", "buyer", "market_vendor"):
             flash("Select a valid account type.")
 
         elif User.query.filter_by(
@@ -150,12 +154,14 @@ def logout():
 # DASHBOARD
 # --------------------------------------------------
 
-@app.route("/dashboard")
+@app.route("/dashboard", methods=["GET", "POST"])
 @login_required
 def dashboard():
+    if request.method == "POST":
+        print("WARNING: POST request received at dashboard")
+        return redirect(url_for("dashboard"))
+
     return render_template("page.html", page="dashboard")
-
-
 # --------------------------------------------------
 # ADD CROP
 # --------------------------------------------------
@@ -699,6 +705,223 @@ def update_booking(booking_id):
 
     return redirect(url_for("farmer_bookings"))
 
+
+# --------------------------------------------------
+# MARKET WASTE MANAGEMENT
+# --------------------------------------------------
+
+# ADD MARKET WASTE
+@app.route("/add-market-waste", methods=["GET", "POST"])
+@login_required
+def add_market_waste():
+    if current_user.role != "market_vendor":
+        abort(403)
+
+    if request.method == "POST":
+        waste_type = request.form.get("waste_type", "").strip()
+        description = request.form.get("description", "").strip()
+        location = request.form.get("location", "").strip()
+
+        try:
+            quantity = float(request.form.get("quantity", ""))
+        except (ValueError, TypeError):
+            flash("Enter a valid waste quantity.")
+            return redirect(url_for("add_market_waste"))
+
+        if not waste_type or not location:
+            flash("Waste type and location are required.")
+
+        elif not math.isfinite(quantity) or quantity <= 0:
+            flash("Quantity must be greater than zero.")
+
+        else:
+            listing = WasteListing(
+                waste_type=waste_type,
+                description=description,
+                quantity_kg=quantity,
+                location=location,
+                vendor_id=current_user.id,
+                status="Available"
+            )
+
+            db.session.add(listing)
+            db.session.commit()
+
+            flash("Organic market waste listed successfully!")
+            return redirect(url_for("manage_waste_listings"))
+
+    return render_template("page.html", page="add_market_waste")
+
+
+# MANAGE VENDOR WASTE LISTINGS
+@app.route("/manage-waste-listings")
+@login_required
+def manage_waste_listings():
+    if current_user.role != "market_vendor":
+        abort(403)
+
+    listings = WasteListing.query.filter_by(
+        vendor_id=current_user.id
+    ).order_by(WasteListing.id.desc()).all()
+
+    return render_template(
+        "page.html",
+        page="manage_waste_listings",
+        waste_listings=listings
+    )
+
+
+# VIEW FARMER WASTE REQUESTS
+@app.route("/waste-requests")
+@login_required
+def waste_requests():
+    if current_user.role != "market_vendor":
+        abort(403)
+
+    requests_list = (
+        WasteRequest.query
+        .join(WasteListing)
+        .filter(WasteListing.vendor_id == current_user.id)
+        .order_by(WasteRequest.id.desc())
+        .all()
+    )
+
+    return render_template(
+        "page.html",
+        page="waste_requests",
+        waste_requests=requests_list
+    )
+
+
+# ACCEPT OR REJECT WASTE REQUESTS
+@app.route(
+    "/waste-request/<int:request_id>/update",
+    methods=["POST"]
+)
+@login_required
+def update_waste_request(request_id):
+    if current_user.role != "market_vendor":
+        abort(403)
+
+    waste_request = db.session.get(WasteRequest, request_id)
+
+    if waste_request is None:
+        abort(404)
+
+    if waste_request.waste_listing.vendor_id != current_user.id:
+        abort(403)
+
+    if waste_request.status != "Pending":
+        flash("This waste request has already been processed.")
+        return redirect(url_for("waste_requests"))
+
+    decision = request.form.get("decision")
+
+    if decision not in ("Accepted", "Rejected"):
+        abort(400)
+
+    waste_request.status = decision
+
+    if decision == "Accepted":
+        waste_request.waste_listing.status = "Requested"
+
+    db.session.commit()
+
+    flash(f"Waste request {decision.lower()} successfully.")
+
+    return redirect(url_for("waste_requests"))
+
+
+# FARMER REQUESTS ORGANIC WASTE
+@app.route("/request-waste/<int:waste_id>", methods=["POST"])
+@login_required
+def request_market_waste(waste_id):
+    if current_user.role != "farmer":
+        abort(403)
+
+    listing = db.session.get(WasteListing, waste_id)
+
+    if listing is None:
+        abort(404)
+
+    if listing.status != "Available":
+        flash("This waste listing is no longer available.")
+        return redirect(url_for("crop_listings"))
+
+    try:
+        quantity = float(request.form.get("quantity", ""))
+    except (ValueError, TypeError):
+        flash("Enter a valid quantity.")
+        return redirect(url_for("crop_listings"))
+
+    if not math.isfinite(quantity) or quantity <= 0:
+        flash("Quantity must be greater than zero.")
+        return redirect(url_for("crop_listings"))
+
+    if quantity > listing.quantity_kg:
+        flash("Requested quantity exceeds available waste.")
+        return redirect(url_for("crop_listings"))
+
+    existing = WasteRequest.query.filter_by(
+        waste_listing_id=listing.id,
+        farmer_id=current_user.id,
+        status="Pending"
+    ).first()
+
+    if existing:
+        flash("You already have a pending request for this listing.")
+        return redirect(url_for("crop_listings"))
+
+    new_request = WasteRequest(
+        waste_listing_id=listing.id,
+        farmer_id=current_user.id,
+        quantity_kg=quantity,
+        status="Pending"
+    )
+
+    db.session.add(new_request)
+    db.session.commit()
+
+    flash("Organic waste request sent successfully!")
+    return redirect(url_for("crop_listings"))
+
+# FARMER: BROWSE AVAILABLE MARKET WASTE
+@app.route("/available-market-waste")
+@login_required
+def available_market_waste():
+    if current_user.role != "farmer":
+        abort(403)
+
+    waste_listings = WasteListing.query.filter_by(
+        status="Available"
+    ).order_by(WasteListing.id.desc()).all()
+
+    return render_template(
+        "page.html",
+        page="available_market_waste",
+        waste_listings=waste_listings
+    )
+
+# FARMER VIEW WASTE REQUEST STATUS
+@app.route("/my-waste-requests")
+@login_required
+def farmer_waste_requests():
+
+    if current_user.role != "farmer":
+        abort(403)
+
+    requests_list = (
+        WasteRequest.query
+        .filter_by(farmer_id=current_user.id)
+        .order_by(WasteRequest.id.desc())
+        .all()
+    )
+
+    return render_template(
+        "page.html",
+        page="farmer_waste_requests",
+        waste_requests=requests_list
+    )
 
 # --------------------------------------------------
 # DATABASE INITIALIZATION
